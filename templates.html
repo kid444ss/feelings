@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模板库 - 每日复盘</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 样式 -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">✎</div>
+        <span>每日复盘</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link" data-page="home">
+          <span class="nav-icon-mobile">🏠</span>
+          <span>首页</span>
+        </a>
+        <a href="write.html" class="nav-link" data-page="write">
+          <span class="nav-icon-mobile">✏️</span>
+          <span>写复盘</span>
+        </a>
+        <a href="dashboard.html" class="nav-link" data-page="dashboard">
+          <span class="nav-icon-mobile">📊</span>
+          <span>我的数据</span>
+        </a>
+        <a href="templates.html" class="nav-link active" data-page="templates">
+          <span class="nav-icon-mobile">📋</span>
+          <span>模板</span>
+        </a>
+        <a href="history.html" class="nav-link" data-page="history">
+          <span class="nav-icon-mobile">📜</span>
+          <span>历史</span>
+        </a>
+        <button id="themeToggle" class="theme-toggle" aria-label="切换主题">
+          <span>🌙</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="main-container">
+    <!-- 页面标题 -->
+    <div class="page-header">
+      <h1 class="page-title">📋 模板库</h1>
+      <p class="page-subtitle">选择适合你的复盘方式</p>
+    </div>
+
+    <!-- 模板分类筛选 -->
+    <div class="flex flex-wrap justify-center gap-2 mb-8">
+      <button class="filter-btn active px-4 py-2 rounded-full text-sm font-medium transition-all" data-filter="all">全部</button>
+      <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all" data-filter="work">工作</button>
+      <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all" data-filter="life">生活</button>
+      <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all" data-filter="growth">成长</button>
+      <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all" data-filter="relationships">关系</button>
+    </div>
+
+    <!-- 模板网格 -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- 1. 工作复盘 -->
+      <div class="template-card card animate-fade-in" data-category="work">
+        <div class="template-icon w-14 h-14 rounded-xl flex items-center justify-center mb-4" style="background: linear-gradient(135deg, #4a9c7f, #5fb496);">
+          <span style="font-size: 28px;">💼</span>
+        </div>
+        <h3 class="template-title" style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">工作复盘</h3>
+        <p class="template-scenario" style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">适用于职场人士每日工作总结</p>
+        <div class="template-questions" style="font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">
+          <div>• 今天完成了哪些工作任务？</div>
+          <div>• 遇到了什么挑战？</div>
+          <div>• 明天 priorities 是什么？</div>
+        </div>
+        <button class="use-template-btn btn btn-primary w-full" data-template="work">使用此模板</button>
+      </div>
+
+      <!-- 2. 学习复盘 -->
+      <div class="template-card card animate-fade-in delay-1" data-category="growth">
+        <div class="template-icon w-14 h-14 rounded-xl flex items-center justify-center mb-4" style="background: linear-gradient(135deg, #7eb8da, #9dcae5);">
+          <span style="font-size: 28px;">📚</span>
+        </div>
+        <h3 class="template-title" style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">学习复盘</h3>
+        <p class="template-scenario" style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">适用于学生或终身学习者</p>
+        <div class="template-questions" style="font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">
+          <div>• 今天学到了什么新知识？</div>
+          <div>• 做了哪些练习？</div>
+          <div>• 有什么困惑？</div>
+        </div>
+        <button class="use-template-btn btn btn-primary w-full" data-template="study">使用此模板</button>
+      </div>
+
+      <!-- 3. 健身复盘 -->
+      <div class="template-card card animate-fade-in delay-2" data-category="life">
+        <div class="template-icon w-14 h-14 rounded-xl flex items-center justify-center mb-4" style="background: linear-gradient(135deg, #e8a87c, #f0bc94);">
+          <span style="font-size: 28px;">🏃</span>
+        </div>
+        <h3 class="template-title" style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">健身复盘</h3>
+        <p class="template-scenario" style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">适用于运动健身爱好者</p>
+        <div class="template-questions" style="font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">
+          <div>• 今天做了什么运动？</div>
+          <div>• 身体感受如何？</div>
+          <div>• 明天计划？</div>
+        </div>
+        <button class="use-template-btn btn btn-primary w-full" data-template="fitness">使用此模板</button>
+      </div>
+
+      <!-- 4. 阅读复盘 -->
+      <div class="template-card card animate-fade-in delay-3" data-category="growth">
+        <div class="template-icon w-14 h-14 rounded-xl flex items-center justify-center mb-4" style="background: linear-gradient(135deg, #9b8ac4, #b5a5d4);">
+          <span style="font-size: 28px;">📖</span>
+        </div>
+        <h3 class="template-title" style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">阅读复盘</h3>
+        <p class="template-scenario" style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">适用于阅读爱好者</p>
+        <div class="template-questions" style="font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">
+          <div>• 今天读了什么书？</div>
+          <div>• 最受启发的观点？</div>
+          <div>• 可以用在哪里？</div>
+        </div>
+        <button class="use-template-btn btn btn-primary w-full" data-template="reading">使用此模板</button>
+      </div>
+
+      <!-- 5. 情绪管理 -->
+      <div class="template-card card animate-fade-in delay-1" data-category="life">
+        <div class="template-icon w-14 h-14 rounded-xl flex items-center justify-center mb-4" style="background: linear-gradient(135deg, #e57373, #ef9a9a);">
+          <span style="font-size: 28px;">💭</span>
+        </div>
+        <h3 class="template-title" style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">情绪管理</h3>
+        <p class="template-scenario" style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">适用于心理健康自我关怀</p>
+        <div class="template-questions" style="font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">
+          <div>• 今天情绪如何？</div>
+          <div>• 触发事件是什么？</div>
+          <div>• 如何调节？</div>
+        </div>
+        <button class="use-template-btn btn btn-primary w-full" data-template="emotion">使用此模板</button>
+      </div>
+
+      <!-- 6. 创业复盘 -->
+      <div class="template-card card animate-fade-in" data-category="work">
+        <div class="template-icon w-14 h-14 rounded-xl flex items-center justify-center mb-4" style="background: linear-gradient(135deg, #ffb74d, #ffcc80);">
+          <span style="font-size: 28px;">🚀</span>
+        </div>
+        <h3 class="template-title" style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">创业复盘</h3>
+        <p class="template-scenario" style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">适用于创业者或项目负责人</p>
+        <div class="template-questions" style="font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">
+          <div>• 目标进度如何？</div>
+          <div>• 关键突破？</div>
+          <div>• 下一步行动？</div>
+        </div>
+        <button class="use-template-btn btn btn-primary w-full" data-template="startup">使用此模板</button>
+      </div>
+
+      <!-- 7. 亲子复盘 -->
+      <div class="template-card card animate-fade-in" data-category="relationships">
+        <div class="template-icon w-14 h-14 rounded-xl flex items-center justify-center mb-4" style="background: linear-gradient(135deg, #81c784, #a5d6a7);">
+          <span style="font-size: 28px;">👨‍👩‍👧</span>
+        </div>
+        <h3 class="template-title" style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">亲子复盘</h3>
+        <p class="template-scenario" style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">适用于家庭教育记录</p>
+        <div class="template-questions" style="font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">
+          <div>• 今天和孩子做了什么？</div>
+          <div>• 孩子的亮点？</div>
+          <div>• 可以改进的地方？</div>
+        </div>
+        <button class="use-template-btn btn btn-primary w-full" data-template="parenting">使用此模板</button>
+      </div>
+
+      <!-- 8. 自由模板 -->
+      <div class="template-card card animate-fade-in" data-category="all">
+        <div class="template-icon w-14 h-14 rounded-xl flex items-center justify-center mb-4" style="background: linear-gradient(135deg, #90a4ae, #b0bec5);">
+          <span style="font-size: 28px;">✨</span>
+        </div>
+        <h3 class="template-title" style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">自由模板</h3>
+        <p class="template-scenario" style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">自定义你的复盘方式</p>
+        <div class="template-questions" style="font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">
+          <div>• 今天最想记录什么？</div>
+          <div>• 有什么感受？</div>
+          <div>• 有什么想法？</div>
+        </div>
+        <button class="use-template-btn btn btn-primary w-full" data-template="free">使用此模板</button>
+      </div>
+    </div>
+
+    <!-- 底部提示 -->
+    <div class="text-center mt-8" style="color: var(--text-muted); font-size: 14px;">
+      <p>💡 点击「使用此模板」将跳转到写复盘页面</p>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p>每天进步一点点 · 每日复盘</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/app.js"></script>
+  <script>
+    // 模板数据
+    const templateData = {
+      work: {
+        achievements: ['今天完成了哪些工作任务？', '哪个任务最有成就感？', '学到了什么新技能？'],
+        lesson: '',
+        tomorrowPriority: '',
+        freeNote: '工作相关记录...'
+      },
+      study: {
+        achievements: ['今天学到了什么新知识？', '做了哪些练习？', '解决了什么问题？'],
+        lesson: '今天最大的领悟是...',
+        tomorrowPriority: '',
+        freeNote: '学习相关记录...'
+      },
+      fitness: {
+        achievements: ['今天做了什么运动？', '运动时长？', '身体感觉如何？'],
+        lesson: '这次运动的感受...',
+        tomorrowPriority: '明天的运动计划...',
+        freeNote: '健身记录...'
+      },
+      reading: {
+        achievements: ['今天读了什么书？', '读了多少页？', '最爱的段落？'],
+        lesson: '最受启发的观点是...',
+        tomorrowPriority: '明天计划读...',
+        freeNote: '阅读笔记...'
+      },
+      emotion: {
+        achievements: ['今天情绪如何？', '发生了什么？', '如何应对的？'],
+        lesson: '这次情绪管理的总结...',
+        tomorrowPriority: '',
+        freeNote: '情绪记录...'
+      },
+      startup: {
+        achievements: ['今天完成了什么？', '有什么突破？', '遇到什么问题？'],
+        lesson: '得到的教训...',
+        tomorrowPriority: '明天最重要的事...',
+        freeNote: '创业记录...'
+      },
+      parenting: {
+        achievements: ['今天和孩子做了什么？', '孩子的亮点？', '互动感受？'],
+        lesson: '育儿心得...',
+        tomorrowPriority: '明天计划...',
+        freeNote: '亲子记录...'
+      },
+      free: {
+        achievements: ['', '', ''],
+        lesson: '',
+        tomorrowPriority: '',
+        freeNote: ''
+      }
+    };
+
+    // 过滤按钮事件
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.style.background = 'transparent';
+          b.style.color = 'var(--text-muted)';
+        });
+        this.style.background = 'var(--primary)';
+        this.style.color = 'white';
+
+        const filter = this.dataset.filter;
+        document.querySelectorAll('.template-card').forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 使用模板按钮事件
+    document.querySelectorAll('.use-template-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const templateType = this.dataset.template;
+        const template = templateData[templateType];
+
+        // 保存选中的模板到 localStorage
+        localStorage.setItem('selected-template', JSON.stringify({
+          type: templateType,
+          data: template
+        }));
+
+        dailyReflect.showToast('模板已应用，去写复盘吧！', 'success');
+
+        // 跳转到写复盘页面
+        setTimeout(() => {
+          window.location.href = 'write.html';
+        }, 800);
+      });
+    });
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      dailyReflect.setActiveNav('templates');
+
+      // 默认激活"全部"按钮
+      const allBtn = document.querySelector('[data-filter="all"]');
+      if (allBtn) {
+        allBtn.style.background = 'var(--primary)';
+        allBtn.style.color = 'white';
+      }
+    });
+  </script>
+</body>
+</html>

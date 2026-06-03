@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据仪表盘 - 每日复盘</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- 样式 -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">✎</div>
+        <span>每日复盘</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link" data-page="home">
+          <span class="nav-icon-mobile">🏠</span>
+          <span>首页</span>
+        </a>
+        <a href="write.html" class="nav-link" data-page="write">
+          <span class="nav-icon-mobile">✏️</span>
+          <span>写复盘</span>
+        </a>
+        <a href="dashboard.html" class="nav-link active" data-page="dashboard">
+          <span class="nav-icon-mobile">📊</span>
+          <span>我的数据</span>
+        </a>
+        <a href="templates.html" class="nav-link" data-page="templates">
+          <span class="nav-icon-mobile">📋</span>
+          <span>模板</span>
+        </a>
+        <a href="history.html" class="nav-link" data-page="history">
+          <span class="nav-icon-mobile">📜</span>
+          <span>历史</span>
+        </a>
+        <button id="themeToggle" class="theme-toggle" aria-label="切换主题">
+          <span>🌙</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="main-container">
+    <!-- 页面标题 -->
+    <div class="page-header">
+      <h1 class="page-title">📊 我的数据</h1>
+      <p class="page-subtitle">记录你的成长轨迹</p>
+    </div>
+
+    <!-- 时间范围选择 -->
+    <div class="flex justify-center mb-6">
+      <div class="inline-flex rounded-full p-1" style="background: var(--bg-card); border: 1px solid var(--border);">
+        <button class="range-btn active px-6 py-2 rounded-full text-sm font-medium transition-all" data-range="week">本周</button>
+        <button class="range-btn px-6 py-2 rounded-full text-sm font-medium transition-all" data-range="month">本月</button>
+        <button class="range-btn px-6 py-2 rounded-full text-sm font-medium transition-all" data-range="all">全部</button>
+      </div>
+    </div>
+
+    <!-- 统计卡片 -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="card text-center animate-fade-in">
+        <div class="text-3xl mb-2">🔥</div>
+        <div id="statStreak" class="text-3xl font-bold" style="color: var(--primary);">--</div>
+        <div class="text-sm" style="color: var(--text-muted);">连续复盘天数</div>
+      </div>
+      <div class="card text-center animate-fade-in delay-1">
+        <div class="text-3xl mb-2">😊</div>
+        <div id="statMood" class="text-3xl font-bold" style="color: var(--primary);">--</div>
+        <div class="text-sm" style="color: var(--text-muted);">平均心情</div>
+      </div>
+      <div class="card text-center animate-fade-in delay-2">
+        <div class="text-3xl mb-2">✅</div>
+        <div id="statHabit" class="text-3xl font-bold" style="color: var(--primary);">--%</div>
+        <div class="text-sm" style="color: var(--text-muted);">习惯完成率</div>
+      </div>
+      <div class="card text-center animate-fade-in delay-3">
+        <div class="text-3xl mb-2">📝</div>
+        <div id="statCount" class="text-3xl font-bold" style="color: var(--primary);">--</div>
+        <div class="text-sm" style="color: var(--text-muted);"><span id="rangeLabel">本週</span>记录数</div>
+      </div>
+    </section>
+
+    <!-- 图表区 -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+      <!-- 心情趋势图 -->
+      <div class="card animate-fade-in">
+        <h3 class="card-title mb-4">😊 心情趋势</h3>
+        <canvas id="moodChart" height="200"></canvas>
+      </div>
+      <!-- 习惯完成图 -->
+      <div class="card animate-fade-in delay-1">
+        <h3 class="card-title mb-4">✅ 习惯完成</h3>
+        <canvas id="habitChart" height="200"></canvas>
+      </div>
+    </section>
+
+    <!-- 最近记录列表 -->
+    <section class="card animate-fade-in delay-2">
+      <div class="card-header">
+        <h3 class="card-title">📋 最近记录</h3>
+        <a href="history.html" style="color: var(--primary); font-size: 14px; text-decoration: none;">查看全部 →</a>
+      </div>
+      <div id="recentList" class="space-y-3">
+        <!-- 动态生成 -->
+      </div>
+      <div id="emptyRecent" class="empty-state" style="display: none;">
+        <div style="font-size: 48px; margin-bottom: 16px;">📭</div>
+        <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">暂无记录</h3>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">开始你的第一次复盘吧！</p>
+        <a href="write.html" class="btn btn-primary">开始写复盘</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p>每天进步一点点 · 每日复盘</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/app.js"></script>
+  <script>
+    // 全局变量
+    let currentRange = 'week';
+    let moodChart = null;
+    let habitChart = null;
+
+    // Chart.js 中文配置
+    Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+    Chart.defaults.color = '#6b6b6b';
+
+    // 获取时间范围内的数据
+    function getFilteredData(range) {
+      const data = dailyReflect.getData();
+      const now = new Date();
+      const today = dailyReflect.getDateString(now);
+
+      let startDate;
+      if (range === 'week') {
+        startDate = new Date(now.getTime() - 6 * 86400000);
+      } else if (range === 'month') {
+        startDate = new Date(now.getFullYear(), now.getMonth(), 1);
+      } else {
+        startDate = new Date(0);
+      }
+
+      const filtered = data.reflections.filter(r => {
+        const date = new Date(r.date);
+        return date >= startDate && date <= now;
+      });
+
+      return filtered;
+    }
+
+    // 计算统计数据
+    function calculateStats(reflections) {
+      const stats = { streak: 0, avgMood: 0, habitRate: 0, count: reflections.length };
+
+      if (reflections.length === 0) return stats;
+
+      // 平均心情
+      const moods = reflections.filter(r => r.mood).map(r => r.mood);
+      if (moods.length > 0) {
+        stats.avgMood = (moods.reduce((a, b) => a + b, 0) / moods.length).toFixed(1);
+      }
+
+      // 习惯完成率
+      const allHabits = reflections.filter(r => r.habits).flatMap(r => r.habits);
+      if (allHabits.length > 0) {
+        const completed = allHabits.filter(h => h).length;
+        stats.habitRate = Math.round((completed / allHabits.length) * 100);
+      }
+
+      // 连续天数
+      const dates = [...new Set(reflections.map(r => r.date))].sort().reverse();
+      if (dates.length > 0) {
+        const today = dailyReflect.getDateString(new Date());
+        let streak = 0;
+        let checkDate = new Date();
+
+        for (let i = 0; i < 365; i++) {
+          const dateStr = dailyReflect.getDateString(checkDate);
+          if (dates.includes(dateStr)) {
+            streak++;
+            checkDate = new Date(checkDate.getTime() - 86400000);
+          } else {
+            break;
+          }
+        }
+        stats.streak = streak;
+      }
+
+      return stats;
+    }
+
+    // 更新统计卡片
+    function updateStats(range) {
+      const reflections = getFilteredData(range);
+      const stats = calculateStats(reflections);
+      const globalStats = dailyReflect.getData().statistics;
+
+      document.getElementById('statStreak').textContent = globalStats.currentStreak || 0;
+      document.getElementById('statMood').textContent = stats.avgMood || '--';
+      document.getElementById('statHabit').textContent = stats.habitRate + '%';
+      document.getElementById('statCount').textContent = reflections.length;
+      document.getElementById('rangeLabel').textContent = range === 'week' ? '本週' : range === 'month' ? '本月' : '全部';
+    }
+
+    // 获取最近N天的日期数组
+    function getLastNDays(n) {
+      const dates = [];
+      for (let i = n - 1; i >= 0; i--) {
+        const date = new Date(Date.now() - i * 86400000);
+        dates.push(dailyReflect.getDateString(date));
+      }
+      return dates;
+    }
+
+    // 更新心情图表
+    function updateMoodChart(reflections) {
+      const dates = getLastNDays(7);
+      const data = dailyReflect.getData();
+
+      const moods = dates.map(dateStr => {
+        const record = data.reflections.find(r => r.date === dateStr);
+        return record ? record.mood : null;
+      });
+
+      const ctx = document.getElementById('moodChart').getContext('2d');
+
+      if (moodChart) moodChart.destroy();
+
+      moodChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: dates.map(d => {
+            const date = new Date(d);
+            return `${date.getMonth() + 1}/${date.getDate()}`;
+          }),
+          datasets: [{
+            label: '心情指数',
+            data: moods,
+            borderColor: '#4a9c7f',
+            backgroundColor: 'rgba(74, 156, 127, 0.1)',
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#4a9c7f',
+            pointRadius: 5,
+            pointHoverRadius: 7
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: 5,
+              ticks: {
+                stepSize: 1,
+                callback: value => ['', '😢', '😕', '😐', '🙂', '😊'][value] || ''
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // 更新习惯图表
+    function updateHabitChart(reflections) {
+      const dates = getLastNDays(7);
+      const data = dailyReflect.getData();
+      const habitNames = ['早起', '运动', '阅读', '喝水', '冥想', '学习', '写作', '无手机'];
+
+      const datasets = habitNames.slice(0, 4).map((name, idx) => {
+        return {
+          label: name,
+          data: dates.map(dateStr => {
+            const record = data.reflections.find(r => r.date === dateStr);
+            return record && record.habits && record.habits[idx] ? 1 : 0;
+          }),
+          backgroundColor: ['#4a9c7f', '#e8a87c', '#7eb8da', '#9b8ac4'][idx]
+        };
+      });
+
+      const ctx = document.getElementById('habitChart').getContext('2d');
+
+      if (habitChart) habitChart.destroy();
+
+      habitChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: dates.map(d => {
+            const date = new Date(d);
+            return `${date.getMonth() + 1}/${date.getDate()}`;
+          }),
+          datasets: datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 12, padding: 15 }
+            }
+          },
+          scales: {
+            y: {
+              display: false,
+              max: 1
+            }
+          }
+        }
+      });
+    }
+
+    // 更新最近记录列表
+    function updateRecentList() {
+      const data = dailyReflect.getData();
+      const recent = data.reflections.slice(0, 7);
+      const container = document.getElementById('recentList');
+      const emptyState = document.getElementById('emptyRecent');
+
+      if (recent.length === 0) {
+        container.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      container.style.display = 'block';
+      emptyState.style.display = 'none';
+
+      container.innerHTML = recent.map(r => {
+        const date = new Date(r.date);
+        const moodEmoji = r.mood ? ['', '😢', '😕', '😐', '🙂', '😊'][r.mood] : '😐';
+        const habitCount = r.habits ? r.habits.filter(h => h).length : 0;
+        const month = date.getMonth() + 1;
+        const day = date.getDate();
+        const weekday = ['日', '一', '二', '三', '四', '五', '六'][date.getDay()];
+
+        return `
+          <a href="history.html" class="block p-4 rounded-lg transition-all" style="background: var(--bg-main);">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span style="font-size: 24px;">${moodEmoji}</span>
+                <div>
+                  <div style="font-weight: 500;">${month}月${day}日 周${weekday}</div>
+                  <div style="font-size: 13px; color: var(--text-muted);">
+                    ${r.achievements ? r.achievements.filter(a => a).join(' / ') : '无记录'}
+                  </div>
+                </div>
+              </div>
+              <div class="text-right" style="color: var(--text-muted); font-size: 13px;">
+                ${habitCount}/8 习惯
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    // 更新时间范围
+    function updateDashboard(range) {
+      currentRange = range;
+      updateStats(range);
+      updateMoodChart();
+      updateHabitChart();
+      updateRecentList();
+    }
+
+    // 时间范围按钮事件
+    document.querySelectorAll('.range-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.range-btn').forEach(b => {
+          b.style.background = 'transparent';
+          b.style.color = 'var(--text-muted)';
+        });
+        this.style.background = 'var(--primary)';
+        this.style.color = 'white';
+        updateDashboard(this.dataset.range);
+      });
+    });
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      dailyReflect.setActiveNav('dashboard');
+
+      // 激活第一个按钮
+      const firstBtn = document.querySelector('.range-btn');
+      if (firstBtn) {
+        firstBtn.style.background = 'var(--primary)';
+        firstBtn.style.color = 'white';
+      }
+
+      updateDashboard('week');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>写今日复盘 - 每日复盘</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- 样式 -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">✎</div>
+        <span>每日复盘</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link" data-page="home">
+          <span class="nav-icon-mobile">🏠</span>
+          <span>首页</span>
+        </a>
+        <a href="write.html" class="nav-link active" data-page="write">
+          <span class="nav-icon-mobile">✏️</span>
+          <span>写复盘</span>
+        </a>
+        <a href="dashboard.html" class="nav-link" data-page="dashboard">
+          <span class="nav-icon-mobile">📊</span>
+          <span>我的数据</span>
+        </a>
+        <a href="templates.html" class="nav-link" data-page="templates">
+          <span class="nav-icon-mobile">📋</span>
+          <span>模板</span>
+        </a>
+        <a href="history.html" class="nav-link" data-page="history">
+          <span class="nav-icon-mobile">📜</span>
+          <span>历史</span>
+        </a>
+        <button id="themeToggle" class="theme-toggle" aria-label="切换主题">
+          <span>🌙</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="main-container">
+    <!-- 顶部：日期和心情 -->
+    <section class="card mb-6 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div id="currentDate" style="font-size: 24px; font-weight: 600;"></div>
+          <div id="currentWeekday" style="color: var(--text-muted); font-size: 14px;"></div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span style="font-size: 14px; color: var(--text-muted);">今天心情：</span>
+          <div id="moodEmojis" class="flex gap-2">
+            <button class="mood-btn" data-mood="1" title="很差">😢</button>
+            <button class="mood-btn" data-mood="2" title="不太 好">😕</button>
+            <button class="mood-btn" data-mood="3" title="一般">😐</button>
+            <button class="mood-btn" data-mood="4" title="不错">🙂</button>
+            <button class="mood-btn" data-mood="5" title="很棒">😊</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主要内容区：双列布局 -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- 左侧：表单区域 -->
+      <div class="lg:col-span-2">
+        <div class="card animate-fade-in">
+          <h2 class="card-title mb-6">📝 今日复盘</h2>
+
+          <!-- 成就感3件事 -->
+          <div class="form-group">
+            <label class="form-label">✨ 今日最有成就感的 3 件事</label>
+            <input type="text" id="achievement1" class="form-input mb-3" placeholder="第一件有成就感的事...">
+            <input type="text" id="achievement2" class="form-input mb-3" placeholder="第二件有成就感的事...">
+            <input type="text" id="achievement3" class="form-input" placeholder="第三件有成就感的事...">
+          </div>
+
+          <!-- 收获或教训 -->
+          <div class="form-group">
+            <label class="form-label">💡 今日的一个收获或教训</label>
+            <textarea id="lesson" class="form-textarea" placeholder="今天学到了什么？有什么感悟？" rows="3"></textarea>
+          </div>
+
+          <!-- 明日计划 -->
+          <div class="form-group">
+            <label class="form-label">🎯 明日最重要的 1 件事</label>
+            <input type="text" id="tomorrowPriority" class="form-input" placeholder="明天最重要的一件事...">
+          </div>
+
+          <!-- 自由记录 -->
+          <div class="form-group">
+            <label class="form-label">📄 自由记录</label>
+            <textarea id="freeNote" class="form-textarea" placeholder="还有什么想记录的？今天的点滴想法都可以写在这里..." rows="5"></textarea>
+          </div>
+
+          <!-- 自动保存提示 -->
+          <div id="autoSaveTip" class="text-center" style="font-size: 13px; color: var(--text-light); margin-top: 12px;">
+            💾 已自动保存
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：习惯打卡 -->
+      <div class="lg:col-span-1">
+        <div class="card animate-fade-in delay-1">
+          <h2 class="card-title mb-6">✅ 今日习惯打卡</h2>
+          <div class="space-y-3">
+            <label class="flex items-center gap-3 p-3 rounded-lg cursor-pointer" style="background: var(--bg-main); transition: var(--transition);">
+              <input type="checkbox" id="habit1" class="habit-checkbox w-5 h-5 accent-[#4a9c7f]">
+              <span>🌅 早起</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-lg cursor-pointer" style="background: var(--bg-main); transition: var(--transition);">
+              <input type="checkbox" id="habit2" class="habit-checkbox w-5 h-5 accent-[#4a9c7f]">
+              <span>🏃 运动</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-lg cursor-pointer" style="background: var(--bg-main); transition: var(--transition);">
+              <input type="checkbox" id="habit3" class="habit-checkbox w-5 h-5 accent-[#4a9c7f]">
+              <span>📚 阅读</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-lg cursor-pointer" style="background: var(--bg-main); transition: var(--transition);">
+              <input type="checkbox" id="habit4" class="habit-checkbox w-5 h-5 accent-[#4a9c7f]">
+              <span>💧 喝水</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-lg cursor-pointer" style="background: var(--bg-main); transition: var(--transition);">
+              <input type="checkbox" id="habit5" class="habit-checkbox w-5 h-5 accent-[#4a9c7f]">
+              <span>🧘 冥想</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-lg cursor-pointer" style="background: var(--bg-main); transition: var(--transition);">
+              <input type="checkbox" id="habit6" class="habit-checkbox w-5 h-5 accent-[#4a9c7f]">
+              <span>🎓 学习</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-lg cursor-pointer" style="background: var(--bg-main); transition: var(--transition);">
+              <input type="checkbox" id="habit7" class="habit-checkbox w-5 h-5 accent-[#4a9c7f]">
+              <span>✍️ 写作</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-lg cursor-pointer" style="background: var(--bg-main); transition: var(--transition);">
+              <input type="checkbox" id="habit8" class="habit-checkbox w-5 h-5 accent-[#4a9c7f]">
+              <span>📵 无手机时间</span>
+            </label>
+          </div>
+
+          <!-- 习惯统计 -->
+          <div class="mt-6 pt-4" style="border-top: 1px solid var(--border);">
+            <div class="flex justify-between items-center">
+              <span style="color: var(--text-muted); font-size: 14px;">今日完成</span>
+              <span id="habitCount" style="font-weight: 600; color: var(--primary);">0/8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部按钮 -->
+    <section class="flex flex-wrap justify-center gap-4 mt-6 animate-fade-in">
+      <button id="saveBtn" class="btn btn-primary">
+        <span>💾 保存记录</span>
+      </button>
+      <button id="exportPdfBtn" class="btn btn-secondary">
+        <span>📄 导出PDF</span>
+      </button>
+      <a href="index.html" class="btn btn-secondary">
+        <span>🏠 返回首页</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p>每天进步一点点 · 每日复盘</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/app.js"></script>
+  <script>
+    // 心情选择样式
+    const moodBtnStyle = `
+      font-size: 28px;
+      opacity: 0.5;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      filter: grayscale(1);
+    `;
+    const moodBtnActiveStyle = `
+      opacity: 1;
+      transform: scale(1.2);
+      filter: grayscale(0);
+    `;
+
+    // 初始化心情按钮
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+      btn.style.cssText = moodBtnStyle;
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.mood-btn').forEach(b => b.style.cssText = moodBtnStyle);
+        this.style.cssText = moodBtnActiveStyle;
+        this.dataset.selected = 'true';
+      });
+    });
+
+    // 初始化日期显示
+    function initDate() {
+      const now = new Date();
+      const dateStr = dailyReflect.getDateString(now);
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+      document.getElementById('currentDate').textContent = `${month}月${day}日`;
+      document.getElementById('currentWeekday').textContent = weekdays[now.getDay()];
+    }
+
+    // 加载保存的数据
+    function loadTodayData() {
+      const data = dailyReflect.getData();
+      const today = dailyReflect.getDateString(new Date());
+      const todayData = data.reflections.find(r => r.date === today);
+
+      if (todayData) {
+        // 心情
+        if (todayData.mood) {
+          const moodBtn = document.querySelector(`[data-mood="${todayData.mood}"]`);
+          if (moodBtn) moodBtn.style.cssText = moodBtnActiveStyle;
+        }
+        // 成就感
+        if (todayData.achievements) {
+          document.getElementById('achievement1').value = todayData.achievements[0] || '';
+          document.getElementById('achievement2').value = todayData.achievements[1] || '';
+          document.getElementById('achievement3').value = todayData.achievements[2] || '';
+        }
+        // 收获教训
+        document.getElementById('lesson').value = todayData.lesson || '';
+        // 明日优先
+        document.getElementById('tomorrowPriority').value = todayData.tomorrowPriority || '';
+        // 自由记录
+        document.getElementById('freeNote').value = todayData.freeNote || '';
+        // 习惯
+        if (todayData.habits) {
+          todayData.habits.forEach((checked, idx) => {
+            const checkbox = document.getElementById(`habit${idx + 1}`);
+            if (checkbox) checkbox.checked = checked;
+          });
+        }
+      }
+      // 更新习惯计数
+      updateHabitCount();
+    }
+
+    // 更新习惯计数
+    function updateHabitCount() {
+      let count = 0;
+      for (let i = 1; i <= 8; i++) {
+        if (document.getElementById(`habit${i}`).checked) count++;
+      }
+      document.getElementById('habitCount').textContent = `${count}/8`;
+    }
+
+    // 监听习惯变化
+    for (let i = 1; i <= 8; i++) {
+      document.getElementById(`habit${i}`).addEventListener('change', updateHabitCount);
+    }
+
+    // 获取当前表单数据
+    function getFormData() {
+      const achievements = [
+        document.getElementById('achievement1').value,
+        document.getElementById('achievement2').value,
+        document.getElementById('achievement3').value
+      ];
+      const habits = [];
+      for (let i = 1; i <= 8; i++) {
+        habits.push(document.getElementById(`habit${i}`).checked);
+      }
+      const selectedMood = document.querySelector('.mood-btn[style*="opacity: 1"]');
+      const mood = selectedMood ? parseInt(selectedMood.dataset.mood) : 3;
+
+      return {
+        mood,
+        achievements,
+        lesson: document.getElementById('lesson').value,
+        tomorrowPriority: document.getElementById('tomorrowPriority').value,
+        freeNote: document.getElementById('freeNote').value,
+        habits
+      };
+    }
+
+    // 保存数据
+    function saveData() {
+      const formData = getFormData();
+      dailyReflect.addReflection(formData);
+
+      // 显示保存提示
+      const tip = document.getElementById('autoSaveTip');
+      tip.style.opacity = '1';
+      setTimeout(() => {
+        tip.style.transition = 'opacity 0.5s';
+        tip.style.opacity = '0';
+      }, 1500);
+    }
+
+    // 自动保存（每5秒或失焦时）
+    let autoSaveTimer;
+    function triggerAutoSave() {
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(saveData, 5000);
+    }
+
+    // 绑定自动保存事件
+    document.querySelectorAll('input, textarea').forEach(el => {
+      el.addEventListener('input', triggerAutoSave);
+      el.addEventListener('blur', () => {
+        clearTimeout(autoSaveTimer);
+        saveData();
+      });
+    });
+
+    // 保存按钮
+    document.getElementById('saveBtn').addEventListener('click', function() {
+      saveData();
+      dailyReflect.showToast('保存成功！', 'success');
+    });
+
+    // 导出PDF
+    document.getElementById('exportPdfBtn').addEventListener('click', function() {
+      const formData = getFormData();
+      const now = new Date();
+      const dateStr = dailyReflect.getDateString(now);
+      const moodEmojis = ['😢', '😕', '😐', '🙂', '😊'];
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      // 标题
+      doc.setFontSize(20);
+      doc.setTextColor(74, 156, 127);
+      doc.text('每日复盘', 20, 20);
+
+      doc.setFontSize(12);
+      doc.setTextColor(100);
+      doc.text(`${now.getMonth() + 1}月${now.getDate()}日 ${['日', '一', '二', '三', '四', '五', '六'][now.getDay()]}`, 20, 28);
+      doc.text(`心情: ${moodEmojis[formData.mood - 1]}`, 160, 28);
+
+      let y = 40;
+
+      // 成就感
+      doc.setFontSize(14);
+      doc.setTextColor(0);
+      doc.text('今日最有成就感的3件事', 20, y);
+      y += 8;
+      doc.setFontSize(11);
+      formData.achievements.forEach((item, idx) => {
+        if (item) {
+          doc.text(`${idx + 1}. ${item}`, 25, y);
+          y += 6;
+        }
+      });
+      y += 6;
+
+      // 收获教训
+      doc.setFontSize(14);
+      doc.text('今日收获或教训', 20, y);
+      y += 8;
+      doc.setFontSize(11);
+      const lessonLines = doc.splitTextToSize(formData.lesson || '无', 170);
+      doc.text(lessonLines, 20, y);
+      y += lessonLines.length * 6 + 6;
+
+      // 明日优先
+      doc.setFontSize(14);
+      doc.text('明日最重要的1件事', 20, y);
+      y += 8;
+      doc.setFontSize(11);
+      doc.text(formData.tomorrowPriority || '无', 20, y);
+      y += 14;
+
+      // 习惯
+      doc.setFontSize(14);
+      doc.text('今日习惯完成情况', 20, y);
+      y += 8;
+      doc.setFontSize(11);
+      const habitNames = ['早起', '运动', '阅读', '喝水', '冥想', '学习', '写作', '无手机时间'];
+      const completedHabits = formData.habits.map((c, i) => c ? habitNames[i] : null).filter(Boolean);
+      doc.text(completedHabits.length > 0 ? completedHabits.join(' / ') : '无', 20, y);
+      y += 14;
+
+      // 自由记录
+      doc.setFontSize(14);
+      doc.text('自由记录', 20, y);
+      y += 8;
+      doc.setFontSize(11);
+      const noteLines = doc.splitTextToSize(formData.freeNote || '无', 170);
+      doc.text(noteLines, 20, y);
+
+      // 保存
+      doc.save(`每日复盘_${dateStr}.pdf`);
+      dailyReflect.showToast('PDF导出成功！', 'success');
+    });
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      dailyReflect.setActiveNav('write');
+      initDate();
+      loadTodayData();
+
+      // 检查是否有选中的模板
+      const selectedTemplate = localStorage.getItem('selected-template');
+      if (selectedTemplate) {
+        try {
+          const template = JSON.parse(selectedTemplate);
+          if (template.data) {
+            if (template.data.achievements) {
+              if (template.data.achievements[0]) document.getElementById('achievement1').value = template.data.achievements[0];
+              if (template.data.achievements[1]) document.getElementById('achievement2').value = template.data.achievements[1];
+              if (template.data.achievements[2]) document.getElementById('achievement3').value = template.data.achievements[2];
+            }
+            if (template.data.lesson) document.getElementById('lesson').value = template.data.lesson;
+            if (template.data.tomorrowPriority) document.getElementById('tomorrowPriority').value = template.data.tomorrowPriority;
+            if (template.data.freeNote && template.data.freeNote !== '自由模板记录...') {
+              document.getElementById('freeNote').value = template.data.freeNote;
+            }
+            dailyReflect.showToast(`已应用「${template.type}」模板`, 'success');
+          }
+        } catch (e) {}
+        localStorage.removeItem('selected-template');
+      }
+    });
+  </script>
+</body>
+</html>

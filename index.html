@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日复盘 - 每天5分钟，记录成长，见证改变</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 样式 -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">✎</div>
+        <span>每日复盘</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active" data-page="home">
+          <span class="nav-icon-mobile">🏠</span>
+          <span>首页</span>
+        </a>
+        <a href="write.html" class="nav-link" data-page="write">
+          <span class="nav-icon-mobile">✏️</span>
+          <span>写复盘</span>
+        </a>
+        <a href="dashboard.html" class="nav-link" data-page="dashboard">
+          <span class="nav-icon-mobile">📊</span>
+          <span>我的数据</span>
+        </a>
+        <a href="templates.html" class="nav-link" data-page="templates">
+          <span class="nav-icon-mobile">📋</span>
+          <span>模板</span>
+        </a>
+        <a href="history.html" class="nav-link" data-page="history">
+          <span class="nav-icon-mobile">📜</span>
+          <span>历史</span>
+        </a>
+        <button id="themeToggle" class="theme-toggle" aria-label="切换主题">
+          <span>🌙</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="main-container">
+    <!-- Hero 区 -->
+    <section class="hero-section text-center mb-10 animate-fade-in">
+      <div class="hero-badge inline-block px-4 py-1.5 rounded-full text-sm font-medium mb-6" style="background: var(--accent-light); color: var(--primary);">
+        ✨ 每天 5 分钟，让成长有迹可循
+      </div>
+      <h1 class="page-title" style="font-size: 42px; line-height: 1.3; max-width: 700px; margin: 0 auto 20px;">
+        每天 5 分钟<br>记录成长，见证改变
+      </h1>
+      <p class="page-subtitle" style="font-size: 18px; max-width: 480px; margin: 0 auto 32px;">
+        用简单的问答形式，每天花几分钟回顾今天的收获与成长。久而久之，你将看到自己进步的轨迹。
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="write.html" class="btn btn-primary" style="padding: 16px 36px; font-size: 17px;">
+          <span>开始今日复盘</span>
+          <span style="font-size: 18px;">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 功能亮点卡片 -->
+    <section class="mb-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- 卡片1：每日复盘 -->
+        <a href="write.html" class="card animate-fade-in delay-1" style="text-align: center; padding: 28px 20px; text-decoration: none; color: inherit;">
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4" style="background: linear-gradient(135deg, #4a9c7f, #5fb496);">
+            <span style="font-size: 28px;">✎</span>
+          </div>
+          <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">每日复盘</h3>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">每天几分钟，通过简单问答回顾今天的收获与成长</p>
+        </a>
+
+        <!-- 卡片2：习惯追踪 -->
+        <a href="write.html" class="card animate-fade-in delay-2" style="text-align: center; padding: 28px 20px; text-decoration: none; color: inherit;">
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4" style="background: linear-gradient(135deg, #e8a87c, #f0bc94);">
+            <span style="font-size: 28px;">✓</span>
+          </div>
+          <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">习惯追踪</h3>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">记录好习惯的坚持情况，让自律成为自然</p>
+        </a>
+
+        <!-- 卡片3：数据洞察 -->
+        <a href="dashboard.html" class="card animate-fade-in delay-3" style="text-align: center; padding: 28px 20px; text-decoration: none; color: inherit;">
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4" style="background: linear-gradient(135deg, #7eb8da, #9dcae5);">
+            <span style="font-size: 28px;">📊</span>
+          </div>
+          <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">数据洞察</h3>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">可视化你的成长数据，直观看到进步曲线</p>
+        </a>
+
+        <!-- 卡片4：模板库 -->
+        <a href="templates.html" class="card animate-fade-in delay-4" style="text-align: center; padding: 28px 20px; text-decoration: none; color: inherit;">
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-4" style="background: linear-gradient(135deg, #9b8ac4, #b5a5d4);">
+            <span style="font-size: 28px;">📋</span>
+          </div>
+          <h3 style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">模板库</h3>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">多种复盘模板，适配不同场景需求</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 用户数据展示区 -->
+    <section class="card animate-fade-in" style="max-width: 700px; margin: 0 auto 40px;">
+      <!-- 有数据时显示 -->
+      <div id="hasDataDisplay" style="display: none;">
+        <div class="card-header">
+          <h2 class="card-title">📈 我的复盘数据</h2>
+          <a href="dashboard.html" style="color: var(--primary); font-size: 14px; text-decoration: none;">查看详情 →</a>
+        </div>
+        <div class="grid grid-cols-3 gap-6 text-center">
+          <div>
+            <div id="statTotal" style="font-size: 36px; font-weight: 700; color: var(--primary);">--</div>
+            <div style="font-size: 14px; color: var(--text-muted); margin-top: 4px;">累计天数</div>
+          </div>
+          <div>
+            <div id="statStreak" style="font-size: 36px; font-weight: 700; color: var(--primary);">--</div>
+            <div style="font-size: 14px; color: var(--text-muted); margin-top: 4px;">当前连续</div>
+          </div>
+          <div>
+            <div id="statBest" style="font-size: 36px; font-weight: 700; color: var(--primary);">--</div>
+            <div style="font-size: 14px; color: var(--text-muted); margin-top: 4px;">最长连续</div>
+          </div>
+        </div>
+      </div>
+      <!-- 无数据时显示 -->
+      <div id="emptyState" class="empty-state" style="display: none; padding: 30px;">
+        <div style="font-size: 48px; margin-bottom: 16px;">📝</div>
+        <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">还没有复盘记录</h3>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">开始你的第一次复盘，记录今天的成长吧！</p>
+        <a href="write.html" class="btn btn-primary">开始写复盘</a>
+      </div>
+    </section>
+
+    <!-- 底部提示 -->
+    <section class="text-center animate-fade-in" style="margin-top: 40px;">
+      <p style="color: var(--text-muted); font-size: 15px;">
+        💡 没有记录？<a href="write.html" style="color: var(--primary); text-decoration: none; font-weight: 500;">立即开始</a>你的第一次复盘
+      </p>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p>每天进步一点点 · 每日复盘</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // 设置导航高亮
+      dailyReflect.setActiveNav('home');
+
+      const data = dailyReflect.getData();
+      const stats = data.statistics;
+      const hasData = stats.totalCount > 0;
+
+      // 根据是否有数据显示不同内容
+      document.getElementById('hasDataDisplay').style.display = hasData ? 'block' : 'none';
+      document.getElementById('emptyState').style.display = hasData ? 'none' : 'block';
+
+      if (hasData) {
+        document.getElementById('statTotal').textContent = stats.totalCount;
+        document.getElementById('statStreak').textContent = stats.currentStreak;
+        document.getElementById('statBest').textContent = stats.longestStreak;
+      }
+    });
+  </script>
+</body>
+</html>
